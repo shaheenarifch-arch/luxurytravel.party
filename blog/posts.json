@@ -86,5 +86,19 @@
     "google_quality_passed": true,
     "eeat_score": 100,
     "seo_aeo_score": 10.0
+  },
+  {
+    "keyword": "name sign for beach house decor ideas",
+    "title": "Name Sign for Beach House Decor Ideas: Styles Compared",
+    "description": "Name sign for beach house decor ideas compared: four personalized Canvas Vows signs and two Silver Brush sets, with scenarios and buying checks.",
+    "file": "name-sign-for-beach-house-decor-ideas.html",
+    "date": "2026-12-10",
+    "archetype": "comparison",
+    "archetype_confidence": 0.59,
+    "risk_level": "low",
+    "requires_human_review": false,
+    "google_quality_passed": true,
+    "eeat_score": 100,
+    "seo_aeo_score": 9.56
   }
 ]
