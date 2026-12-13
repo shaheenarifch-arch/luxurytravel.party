@@ -100,5 +100,19 @@
     "google_quality_passed": true,
     "eeat_score": 100,
     "seo_aeo_score": 9.56
+  },
+  {
+    "keyword": "how to hang large canvas wall art",
+    "title": "How to Hang Large Canvas Wall Art: Step-by-Step Guide",
+    "description": "Learn how to hang large canvas wall art safely: tools, stud and anchor choices, leveling, troubleshooting, and tips for keepsake vow canvases.",
+    "file": "how-to-hang-large-canvas-wall-art.html",
+    "date": "2026-12-13",
+    "archetype": "how_to",
+    "archetype_confidence": 0.8,
+    "risk_level": "low",
+    "requires_human_review": false,
+    "google_quality_passed": true,
+    "eeat_score": 100,
+    "seo_aeo_score": 9.55
   }
 ]
