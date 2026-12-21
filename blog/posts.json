@@ -114,5 +114,19 @@
     "google_quality_passed": true,
     "eeat_score": 100,
     "seo_aeo_score": 9.55
+  },
+  {
+    "keyword": "how much does it cost to rent a yacht in miami",
+    "title": "How Much Does It Cost to Rent a Yacht in Miami?",
+    "description": "How much does it cost to rent a yacht in Miami? Learn what drives charter pricing, what's included, and how to compare quotes before you book.",
+    "file": "how-much-does-it-cost-to-rent-a-yacht-in-miami.html",
+    "date": "2026-12-21",
+    "archetype": "authority_guide",
+    "archetype_confidence": 0.62,
+    "risk_level": "low",
+    "requires_human_review": false,
+    "google_quality_passed": true,
+    "eeat_score": 100,
+    "seo_aeo_score": 9.4
   }
 ]
