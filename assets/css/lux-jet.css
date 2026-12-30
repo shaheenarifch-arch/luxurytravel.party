@@ -43,3 +43,6 @@
 }
 @media(max-width:700px){.lx-pick .lx-btn{min-width:0}.jt-place{min-height:2.6em}}
 @media(max-width:560px){.jt-form{grid-template-columns:1fr}}
+/* Light jet photo: keep the aircraft clear of the big time */
+.lx-sky img:first-child{object-position:30% 50%}
+@media(min-width:1021px){.lx-sky img:first-child{transform:translate(17%,-17%) scale(1.35)}}
