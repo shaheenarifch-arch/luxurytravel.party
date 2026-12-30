@@ -1,4 +1,4 @@
-"""Puts the LUX look on every guide, blog post, the blog list and author pages.
+"""Puts the LUX look on every guide, blog post, the blog list, author pages and the about, contact and policy pages.
 
 Run from the repo root: python3 .github/scripts/lux_look.py
 Safe to run again: pages that already have the look are skipped. New posts from the blog bot get it
@@ -10,7 +10,7 @@ import pathlib
 import re
 from datetime import date
 
-V = "20261230c"
+V = "20261230d"
 MARK = "lux-read.css"
 UNSPLASH = "https://images.unsplash.com/photo-{}?w=1200&amp;h=630&amp;q=75&amp;auto=format&amp;fit=crop"
 # Real photos for posts that had a logo card, a drawn graphic or another post's photo.
@@ -20,6 +20,7 @@ HERO = {
     "luxury-yacht-rental-bachelor-party": ("1523496922380-91d5afba98a3", "Yacht bow over clear turquoise water, seen from above"),
     "luxury-yacht-rental-cost-per-day": ("1552160757-52790c6f4faf", "White motor yacht leaving a wake on dark blue water"),
 }
+INFO = ("about.html", "contact.html", "privacy.html", "terms.html", "affiliate-disclosure.html")
 LAYOUT_CSS = (":root{--text:", "--navy:#0a1628", ":root{--accent:#D4AF37", ".gv-meta{", ".hero-image {", "body{margin:0;font:17px")
 
 
@@ -94,13 +95,21 @@ def article(main, slug):
     return '<main id="main"><article%s><div class="rd-head%s">%s</div>%s</article></main>' % (plain, bare, head, body)
 
 
+def info(main):
+    """About, contact and policy pages: heading band, then the text."""
+    inner = re.search(r"<article[^>]*>(.*)</article>", main, re.S).group(1)
+    inner = re.sub(r'<p><a href="/">[^<]*Back home</a></p>', "", inner, count=1)
+    head, body = re.match(r"\s*(<h1.*?</h1>)(.*)", inner, re.S).groups()
+    return '<main id="main"><article class="rd-plain rd-info"><div class="rd-head rd-bare">%s</div>%s</article></main>' % (head, body)
+
+
 def convert(path):
     s = path.read_text(encoding="utf-8")
     if MARK in s or 'http-equiv="refresh"' in s or "<main" not in s:
         return False
     slug = path.stem
     main = cut(s, "<main", "</main>")
-    new = guide_list(main) if path.as_posix() == "blog/index.html" else article(main, slug)
+    new = guide_list(main) if path.as_posix() == "blog/index.html" else info(main) if path.as_posix() in INFO else article(main, slug)
     a, z = s.index("<body"), s.index("</main>") + 7
     head, tail = s[:a], s[z:]
     head = re.sub(r"<style[^>]*>(.*?)</style>\s*", lambda m: "" if 'id="fs-footer-css"' in m.group(0) or any(k in m.group(1) for k in LAYOUT_CSS) else m.group(0), head, flags=re.S)
@@ -123,7 +132,7 @@ def convert(path):
 
 if __name__ == "__main__":
     done = []
-    pages = sorted(pathlib.Path("guides").glob("*.html")) + sorted(pathlib.Path("blog").glob("*.html")) + sorted(pathlib.Path("author").glob("*/index.html"))
+    pages = sorted(pathlib.Path("guides").glob("*.html")) + sorted(pathlib.Path("blog").glob("*.html")) + sorted(pathlib.Path("author").glob("*/index.html")) + [pathlib.Path(p) for p in INFO]
     for p in pages:
         try:
             if convert(p):

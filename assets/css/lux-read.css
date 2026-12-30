@@ -123,3 +123,11 @@ body.rd{background:#fff;--text:var(--ink);--muted:var(--ink-2);--line:#c9d5e0;--
  .rd ul.picks{grid-template-columns:1fr 1fr;gap:24px 14px}
 }
 @media(max-width:560px){.rd .rd-guides li:nth-child(n){grid-column:span 6}}
+
+.rd .lx-menu{border:0;padding:0}
+.rd a[href^="tel:"]{white-space:nowrap}
+/* about, contact, policy and 404 pages */
+.rd .rd-info .rd-head>*{max-width:720px}
+.rd .rd-info>:nth-child(2){margin-top:clamp(40px,5vw,64px)}
+.rd .rd-info>p:nth-child(2){font-size:clamp(20px,1.8vw,24px);line-height:1.45}
+.rd .rd-info>:last-child{margin-bottom:clamp(56px,7vw,96px)}
