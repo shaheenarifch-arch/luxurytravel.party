@@ -32,14 +32,28 @@
     go.href = AWIN + 'clock_' + o.dataset.ref + '_' + (s.type || 'any') + '&ued=' + encodeURIComponent(to);
     go.textContent = 'See ' + s.name + ' in ' + o.textContent;
   }
+  /* One clear photo at a time: only the new photo fades, over the one already showing.
+     The first photo appears with no fade. A photo still loading waits; its load event calls draw again. */
+  var shown = -1;
+  function show(n) {
+    var im = imgs[n];
+    if (n === shown || !im.complete || !im.naturalWidth) return;
+    imgs.forEach(function (x, i) {
+      x.style.transition = 'none';
+      x.style.opacity = i === shown ? 1 : 0;
+      x.style.zIndex = i === n ? 1 : 0;
+    });
+    if (shown >= 0) { void im.offsetWidth; im.style.transition = ''; }
+    im.style.opacity = 1;
+    shown = n;
+  }
   function draw() {
     var v = +dial.value, c = clock(v), n = nearest(v);
     time.innerHTML = c.t + '<small>' + c.p + '</small>';
     dial.setAttribute('aria-valuetext', c.t + ' ' + c.p + ', ' + STOPS[n].name);
     if (say.textContent !== STOPS[n].say) say.textContent = STOPS[n].say;
     ticks.forEach(function (b, i) { b.setAttribute('aria-pressed', String(i === n)); });
-    /* One clear photo at a time: the CSS transition does the fade when the nearest hour changes. */
-    imgs.forEach(function (im, i) { im.style.opacity = i <= n && im.complete && im.naturalWidth ? 1 : 0; });
+    show(n);
     link();
   }
   function load(im) {
