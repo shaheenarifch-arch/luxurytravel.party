@@ -10,7 +10,7 @@ import pathlib
 import re
 from datetime import date
 
-V = "20261230b"
+V = "20261230c"
 MARK = "lux-read.css"
 UNSPLASH = "https://images.unsplash.com/photo-{}?w=1200&amp;h=630&amp;q=75&amp;auto=format&amp;fit=crop"
 # Real photos for posts that had a logo card, a drawn graphic or another post's photo.

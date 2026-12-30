@@ -23,12 +23,12 @@ body.rd{background:#fff;--text:var(--ink);--muted:var(--ink-2);--line:#c9d5e0;--
 .rd .hero-image img,.rd .post-hero img{width:100%!important;height:auto;aspect-ratio:1200/630!important;object-fit:cover;border-radius:0!important}
 .rd .hero-image>div{border-radius:0!important}
 .rd figcaption{margin-top:10px;font-size:16px;line-height:1.45;color:var(--ink-2)}
-.rd .gv-figure,.rd article>.post-hero{margin:30px 0}
+.rd .gv-figure,.rd article>.post-hero:not(:nth-child(2)){margin:30px 0}
 .rd .gv-figure img{border-radius:0!important}
 
 /* text */
 .rd .byline{font-size:16px;line-height:1.5;color:var(--ink-2);padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:26px}
-.rd-head .byline{border:0;padding:0;margin-bottom:0}
+.rd article .rd-head .byline{border:0;padding:0;color:#e5def2}
 .rd article h2{font-size:clamp(27px,2.9vw,40px);line-height:1.1;font-weight:400;font-stretch:112%;letter-spacing:-.02em;margin:62px 0 16px;text-wrap:balance;scroll-margin-top:28px}
 .rd article h3{font-size:22px;line-height:1.25;font-weight:600;margin:32px 0 8px}
 .rd article p{margin:0 0 18px}
