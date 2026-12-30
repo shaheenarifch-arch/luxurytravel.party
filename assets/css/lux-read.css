@@ -32,7 +32,9 @@ body.rd{background:#fff;--text:var(--ink);--muted:var(--ink-2);--line:#c9d5e0;--
 .rd article h2{font-size:clamp(27px,2.9vw,40px);line-height:1.1;font-weight:400;font-stretch:112%;letter-spacing:-.02em;margin:62px 0 16px;text-wrap:balance;scroll-margin-top:28px}
 .rd article h3{font-size:22px;line-height:1.25;font-weight:600;margin:32px 0 8px}
 .rd article p{margin:0 0 18px}
-.rd-head p{margin-bottom:0!important}
+.rd article .rd-head>p{margin:20px auto 0}
+.rd article.rd-list .rd-head>*{max-width:1320px}
+.rd small{font-size:16px}
 .rd article ul,.rd article ol{margin:0 0 22px;padding-left:1.25em}
 .rd article li{margin:7px 0;padding-left:4px}
 .rd article li::marker{color:var(--coral)}
