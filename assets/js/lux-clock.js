@@ -38,12 +38,8 @@
     dial.setAttribute('aria-valuetext', c.t + ' ' + c.p + ', ' + STOPS[n].name);
     if (say.textContent !== STOPS[n].say) say.textContent = STOPS[n].say;
     ticks.forEach(function (b, i) { b.setAttribute('aria-pressed', String(i === n)); });
-    /* Each photo fades in over the one before it, so the sea never flashes empty. */
-    imgs.forEach(function (im, i) {
-      var from = i ? STOPS[i - 1].h : -1, a = i ? (v - from) / (STOPS[i].h - from) : 1;
-      a = Math.max(0, Math.min(1, (a - 0.25) * 2));
-      im.style.opacity = im.complete && im.naturalWidth ? a : 0;
-    });
+    /* One clear photo at a time: the CSS transition does the fade when the nearest hour changes. */
+    imgs.forEach(function (im, i) { im.style.opacity = i <= n && im.complete && im.naturalWidth ? 1 : 0; });
     link();
   }
   function load(im) {
