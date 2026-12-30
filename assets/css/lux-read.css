@@ -19,7 +19,7 @@ body.rd{background:#fff;--text:var(--ink);--muted:var(--ink-2);--line:#c9d5e0;--
 .rd-head .dek,.rd-head .intro,.rd-head .lede{font-size:clamp(18px,1.6vw,22px);line-height:1.45;margin-top:20px;color:#f1ecf9}
 .rd-head .byline,.rd-head .meta,.rd-head .gv-meta{font-size:16px;margin-top:20px;color:#e5def2}
 .rd-head .gv-meta{display:flex;gap:20px}
-.rd article>figure.hero-image,.rd article>figure.post-hero:nth-child(2){grid-column:1/-1;width:min(1080px,100% - 2*var(--pad));margin:calc(-1*clamp(76px,12.5vw,190px)) auto 40px}
+.rd article>figure.hero-image,.rd article>figure.post-hero:nth-child(2){grid-column:1/-1;width:min(1080px,100% - 2*var(--pad));margin:calc(-1*clamp(76px,12.5vw,190px)) auto 40px!important}
 .rd .hero-image img,.rd .post-hero img{width:100%!important;height:auto;aspect-ratio:1200/630!important;object-fit:cover;border-radius:0!important}
 .rd .hero-image>div{border-radius:0!important}
 .rd figcaption{margin-top:10px;font-size:16px;line-height:1.45;color:var(--ink-2)}
