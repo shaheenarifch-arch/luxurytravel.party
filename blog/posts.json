@@ -128,5 +128,19 @@
     "google_quality_passed": true,
     "eeat_score": 100,
     "seo_aeo_score": 9.4
+  },
+  {
+    "keyword": "how to plan a yacht birthday party",
+    "title": "How to Plan a Yacht Birthday Party: Step-by-Step Guide",
+    "description": "Learn how to plan a yacht birthday party, from choosing a date and charter to guest counts, food rules, timing and safety checks for US travelers.",
+    "file": "how-to-plan-a-yacht-birthday-party.html",
+    "date": "2027-01-01",
+    "archetype": "how_to",
+    "archetype_confidence": 0.64,
+    "risk_level": "low",
+    "requires_human_review": false,
+    "google_quality_passed": true,
+    "eeat_score": 100,
+    "seo_aeo_score": 9.25
   }
 ]
